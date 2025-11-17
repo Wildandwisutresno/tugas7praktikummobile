@@ -10,10 +10,10 @@ class Productscreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final List<Product> products = [
-      Product('Buku'),
-      Product('Pulpen'),
-      Product('Pensil'),
-      Product('Penggaris'),
+      Product('Adaptor'),
+      Product('Baju'),
+      Product('Celana'),
+      Product('Sepatu'),
     ];
     return Scaffold(
       appBar: AppBar(

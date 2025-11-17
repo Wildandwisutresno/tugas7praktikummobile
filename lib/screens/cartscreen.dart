@@ -10,6 +10,8 @@ class Cartscreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Keranjang Anda'),
+        elevation: 0,
+        backgroundColor: Colors.blue,
       ),
       body: Consumer<Cart>(
         builder: (context, cart, child) {
@@ -19,40 +21,60 @@ class Cartscreen extends StatelessWidget {
             return const Center(
               child: Text(
                 'Keranjang Kosong',
-                style: TextStyle(fontSize: 18),
+                style: TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
               ),
             );
           }
 
-          // Jika keranjang berisi item
           return ListView.builder(
+            padding: const EdgeInsets.all(12),
             itemCount: cart.items.length,
             itemBuilder: (context, index) {
               final item = cart.items[index];
 
-              return Card(
-                margin: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                child: ListTile(
-                  leading: CircleAvatar(
-                    backgroundColor: Colors.blue.shade100,
-                    child: Text(
-                      item.nama[0].toUpperCase(),
-                      style: const TextStyle(color: Colors.black),
-                    ),
+              return Container(
+                margin: const EdgeInsets.only(bottom: 12),
+                child: Card(
+                  elevation: 2,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(14),
                   ),
-                  title: Text(item.nama),
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.all(12),
 
-                  trailing: IconButton(
-                    icon: const Icon(Icons.delete, color: Colors.red),
-                    onPressed: () {
-                      cart.removeItem(index);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          content: Text("${item.nama} dihapus dari keranjang"),
-                          duration: const Duration(seconds: 1),
+                    leading: CircleAvatar(
+                      backgroundColor: Colors.blue.shade50,
+                      radius: 26,
+                      child: Text(
+                        item.nama[0].toUpperCase(),
+                        style: const TextStyle(
+                          fontSize: 20,
+                          fontWeight: FontWeight.bold,
+                          color: Colors.blue,
                         ),
-                      );
-                    },
+                      ),
+                    ),
+
+                    title: Text(
+                      item.nama,
+                      style: const TextStyle(
+                        fontWeight: FontWeight.w600,
+                        fontSize: 16,
+                      ),
+                    ),
+
+                    trailing: IconButton(
+                      icon: const Icon(Icons.delete, color: Colors.red),
+                      onPressed: () {
+                        cart.removeItem(index);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text("${item.nama} dihapus dari keranjang"),
+                            duration: const Duration(seconds: 1),
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 ),
               );

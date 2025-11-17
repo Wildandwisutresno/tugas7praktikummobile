@@ -9,51 +9,96 @@ class Productscreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Product> products = [
-      Product('Adaptor'),
-      Product('Baju'),
-      Product('Celana'),
-      Product('Sepatu'),
+    // Daftar produk
+    final items = <Product>[
+      Product("Adaptor"),
+      Product("Baju"),
+      Product("Celana"),
+      Product("Sepatu"),
     ];
+
     return Scaffold(
       appBar: AppBar(
-        title: Text('Daftar Produk'),
+        title: const Text("Produk Tersedia"),
+        centerTitle: true,
         actions: [
-          Padding(
-            padding: EdgeInsetsGeometry.only(right: 20),
-            child: Consumer<Cart>(
-              builder: (context, cart, child) {
-                return Badge(
-                  label: Text('${cart.totalItems}'),
-                  isLabelVisible: cart.totalItems > 0,
-                  child: IconButton(
-                    onPressed: (){
-                      Navigator.push(context, 
-                        MaterialPageRoute(
-                          builder: (context) => Cartscreen(),
-                        )
-                      );
-                    },
-                    icon: Icon(Icons.shopping_cart),
-                  ),
-                );
-              }
-            ),
+          Consumer<Cart>(
+            builder: (_, cart, __) {
+              return Padding(
+                padding: const EdgeInsets.only(right: 16),
+                child: Stack(
+                  alignment: Alignment.topRight,
+                  children: [
+                    IconButton(
+                      icon: const Icon(Icons.shopping_cart_outlined),
+                      onPressed: () {
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => const Cartscreen()),
+                        );
+                      },
+                    ),
+
+                    // Badge custom
+                    if (cart.totalItems > 0)
+                      Container(
+                        padding: const EdgeInsets.all(5),
+                        decoration: const BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: Colors.red,
+                        ),
+                        child: Text(
+                          cart.totalItems.toString(),
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: Colors.white,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+              );
+            },
           )
         ],
       ),
-      body: ListView.builder(
-        itemCount: products.length,
+
+      body: ListView.separated(
+        itemCount: items.length,
+        separatorBuilder: (_, __) =>
+            const Divider(height: 1, thickness: .4),
         itemBuilder: (context, index) {
-          final product = products[index];
+          final data = items[index];
+
           return ListTile(
-            title: Text(product.nama),
-            trailing: IconButton(
-              onPressed: (){
-                Provider.of<Cart>(context, listen: false).add(product);
-              },
-               icon: Icon(Icons.add_shopping_cart)
+            title: Text(
+              data.nama,
+              style: const TextStyle(fontSize: 16),
+            ),
+            trailing: ElevatedButton.icon(
+              style: ElevatedButton.styleFrom(
+                backgroundColor: Colors.blue.shade600,
+                foregroundColor: Colors.white,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(8),
+                ),
+                padding: const EdgeInsets.symmetric(
+                    horizontal: 12, vertical: 6),
               ),
+              onPressed: () {
+                context.read<Cart>().add(data);
+
+                ScaffoldMessenger.of(context).showSnackBar(
+                  SnackBar(
+                    content: Text("${data.nama} ditambahkan"),
+                    duration: const Duration(milliseconds: 900),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.add),
+              label: const Text("Tambah"),
+            ),
           );
         },
       ),
